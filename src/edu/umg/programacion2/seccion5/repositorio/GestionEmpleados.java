@@ -174,7 +174,33 @@ public class GestionEmpleados {
 	 * </ul>
 	 */
 	public void mostrarConteoPorTipo() {
-		// TODO: completar
+		String[] tipos = new String[cantidad];
+		int[] conteos = new int[cantidad];
+		int tiposEncontrados = 0;
+
+		for (int i = 0; i < cantidad; i++) {
+			String tipoActual = empleados[i].getTipo();
+			int posicion = -1;
+
+			for (int j = 0; j < tiposEncontrados; j++) {
+				if (tipos[j].equals(tipoActual)) {
+					posicion = j;
+					break;
+				}
+			}
+
+			if (posicion >= 0) {
+				conteos[posicion]++;
+			} else {
+				tipos[tiposEncontrados] = tipoActual;
+				conteos[tiposEncontrados] = 1;
+				tiposEncontrados++;
+			}
+		}
+
+		for (int i = 0; i < tiposEncontrados; i++) {
+			System.out.println(tipos[i] + ": " + conteos[i]);
+		}
 	}
 
 	/**
